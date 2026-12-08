@@ -1,1 +1,30 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跳房子｜3D 校園闖關</title><link rel="stylesheet" href="/static/style.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script></head><body><header><div><b>🖍️ 跳房子・校園闖關</b><small>粉筆操場上的四項挑戰</small></div><nav><button id="rules">規則說明</button><button id="view">切換俯視</button><button id="auto">自動運鏡：開</button><button id="skip">跳過演出</button><button id="restart">重新開始</button></nav></header><main><section class="scene"><canvas id="world"></canvas><div class="scene-tag">TUE12 C 組｜3D 操場</div></section><aside><section class="panel" id="setup"><h2>準備開始</h2><label>玩家人數<select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><div id="names"></div><button class="primary" id="start">開始遊戲</button></section><section class="panel"><div class="row"><h2>遊戲狀態</h2><span class="pill" id="phase">尚未開始</span></div><div id="status">請設定玩家人數並開始遊戲。</div><div id="players"></div><div class="dice" id="dice">🎲</div><button class="primary" id="roll" disabled>擲骰子／重新挑戰</button></section><section class="panel"><h3>操作提示</h3><p id="hint">桌面：滑鼠、方向鍵。手機：觸控按鈕。挑戰規則以原始 Python 程式為準。</p><p class="muted">規則版本：Python Tkinter 原始程式優先 v1.0</p></section></aside></main><div class="modal" id="modal"><div class="dialog"><button class="x" id="close">×</button><div id="modalbody"></div></div></div><script type="module" src="/static/game.js"></script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跳房子大冒險｜3D 網頁遊戲</title>
+  <link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="scene"></div>
+<div class="top"><div class="brand">🎲 跳房子大冒險｜3D 校園版</div><div class="topright"><button class="alt" id="rulesBtn">遊戲規則</button><button class="alt" id="resetBtn">重新開始</button></div></div>
+<aside class="panel">
+<h2>👥 玩家資訊</h2>
+<label>玩家人數　
+<select id="playerCount"><option value="1">1 位</option><option value="2" selected>2 位</option><option value="3">3 位</option><option value="4">4 位</option></select></label>
+<div class="controls"><button class="good" id="startBtn">開始遊戲</button><button id="rollBtn" disabled>🎲 擲骰子</button></div>
+<div class="dice" id="dice">🎲</div><div class="players" id="players"></div>
+<div id="status">設定玩家人數後，按「開始遊戲」。</div>
+<p class="muted">特殊格：第 2 格電流急急棒、第 3 格接金幣、第 5 格找不同、第 7 格迷宮。完成四項挑戰並抵達第 9 格即可獲勝。</p>
+</aside>
+<div id="hint">滑鼠拖曳可旋轉視角；滾輪可縮放。點選棋盤格可查看格子資訊。</div>
+<div class="overlay" id="overlay"><div class="modal">
+<div class="modalhead"><h2 id="gameTitle">關卡挑戰</h2><button class="alt" id="closeBtn">✕</button></div>
+<div class="rules" id="gameRules"></div><div class="gamearea" id="gameArea"></div>
+<div class="controls"><button class="good" id="beginBtn">開始挑戰</button><button class="alt" id="retryBtn" style="display:none">重新挑戰</button></div>
+<p class="muted" id="gameMessage">按下「開始挑戰」後開始計時。</p>
+</div></div>
+  <script type="module" src="src/main.js"></script>
+</body></html>
